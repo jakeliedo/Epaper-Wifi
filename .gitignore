@@ -1,0 +1,16 @@
+# PlatformIO
+esp32c3-firmware/.pio/
+esp32c3-firmware/.vscode/
+
+# DA14585 SDK build artifacts
+da14585-firmware/build/
+da14585-firmware/*.bin
+da14585-firmware/*.hex
+da14585-firmware/*.map
+
+# OS
+.DS_Store
+Thumbs.db
+
+# SDK (không commit, download riêng)
+da14585-firmware/sdk/

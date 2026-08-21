@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>E-Paper Display</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header>
+    <h1>E-Paper Display</h1>
+    <span id="status-dot" class="dot idle"></span>
+    <span id="status-text">Sẵn sàng</span>
+  </header>
+
+  <main>
+    <!-- Preview -->
+    <section class="preview-section">
+      <p class="label">Xem trước (122 × 250 px)</p>
+      <canvas id="preview" width="122" height="250"></canvas>
+    </section>
+
+    <!-- Editor tabs -->
+    <section class="editor-section">
+      <div class="tabs">
+        <button class="tab active" data-tab="text">Văn bản</button>
+        <button class="tab" data-tab="image">Ảnh</button>
+      </div>
+
+      <!-- Text editor -->
+      <div id="tab-text" class="tab-content active">
+        <label>Nội dung</label>
+        <textarea id="text-input" rows="4" placeholder="Nhập nội dung...">Xin chào!</textarea>
+
+        <div class="row">
+          <div class="field">
+            <label>Cỡ chữ</label>
+            <select id="font-size">
+              <option value="12">Nhỏ (12px)</option>
+              <option value="18" selected>Vừa (18px)</option>
+              <option value="24">To (24px)</option>
+              <option value="36">Rất to (36px)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Vị trí dọc</label>
+            <select id="text-align-v">
+              <option value="top">Trên</option>
+              <option value="center" selected>Giữa</option>
+              <option value="bottom">Dưới</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <label>Màu chữ</label>
+            <select id="text-color">
+              <option value="black" selected>Đen</option>
+              <option value="white">Trắng (nền đen)</option>
+            </select>
+          </div>
+          <div class="field checkbox-field">
+            <label><input type="checkbox" id="bold-check"> In đậm</label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Image upload -->
+      <div id="tab-image" class="tab-content">
+        <label>Chọn ảnh (PNG/JPG, tự động resize)</label>
+        <input type="file" id="image-input" accept="image/*">
+        <div class="row">
+          <div class="field checkbox-field">
+            <label><input type="checkbox" id="dither-check" checked> Dithering (ảnh xám)</label>
+          </div>
+          <div class="field checkbox-field">
+            <label><input type="checkbox" id="invert-check"> Đảo màu</label>
+          </div>
+        </div>
+      </div>
+
+      <button id="send-btn" class="btn-primary">Gửi lên màn hình</button>
+      <div id="progress-bar" class="progress hidden">
+        <div id="progress-fill"></div>
+      </div>
+      <p id="message"></p>
+    </section>
+  </main>
+
+  <!-- Hidden canvas for rendering -->
+  <canvas id="render-canvas" width="122" height="250" style="display:none"></canvas>
+
+  <script src="/app.js"></script>
+</body>
+</html>
