@@ -15,20 +15,13 @@ header {
   align-items: center;
   gap: 10px;
 }
-
 header h1 { font-size: 18px; flex: 1; }
 
-.dot {
-  width: 10px; height: 10px;
-  border-radius: 50%;
-  display: inline-block;
-}
-.dot.idle    { background: #4caf50; }
-.dot.busy    { background: #ff9800; animation: pulse .8s infinite; }
-.dot.error   { background: #f44336; }
-
-@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.4} }
-
+.dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.dot.idle  { background: #4caf50; }
+.dot.busy  { background: #ff9800; animation: pulse .8s infinite; }
+.dot.error { background: #f44336; }
+@keyframes pulse { 0%,100%{opacity:1}50%{opacity:.4} }
 #status-text { font-size: 13px; opacity: .85; }
 
 main {
@@ -51,14 +44,11 @@ main {
   gap: 8px;
   box-shadow: 0 2px 8px rgba(0,0,0,.08);
 }
-
 .label { font-size: 12px; color: #888; }
 
 #preview {
   border: 1px solid #ccc;
   border-radius: 4px;
-  width: 183px;   /* 122 * 1.5 */
-  height: 375px;  /* 250 * 1.5 */
   image-rendering: pixelated;
 }
 
@@ -73,8 +63,46 @@ main {
   box-shadow: 0 2px 8px rgba(0,0,0,.08);
 }
 
-.tabs { display: flex; gap: 4px; }
+/* Orientation */
+.orient-row {
+  display: flex;
+  gap: 6px;
+  background: #f0f0f6;
+  border-radius: 10px;
+  padding: 3px;
+}
+.orient-btn {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 10px 8px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: #999;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background .15s, color .15s;
+}
+.orient-btn.active {
+  background: #1a1a2e;
+  color: #fff;
+  box-shadow: 0 1px 6px rgba(0,0,0,.2);
+}
+.orient-label { font-size: 12px; font-weight: 600; }
+.orient-dim   { font-size: 10px; opacity: .75; }
 
+.portrait-icon, .landscape-icon {
+  width: 22px; height: 34px;
+  border: 2.5px solid currentColor;
+  border-radius: 3px;
+}
+.landscape-icon { width: 34px; height: 22px; }
+
+/* Tabs */
+.tabs { display: flex; gap: 4px; }
 .tab {
   flex: 1;
   padding: 8px;
@@ -83,29 +111,27 @@ main {
   background: #f5f5f5;
   cursor: pointer;
   font-size: 14px;
+  font-family: inherit;
   transition: .15s;
 }
-.tab.active {
-  background: #1a1a2e;
-  color: #fff;
-  border-color: #1a1a2e;
-}
+.tab.active { background: #1a1a2e; color: #fff; border-color: #1a1a2e; }
 
 .tab-content { display: none; flex-direction: column; gap: 10px; }
 .tab-content.active { display: flex; }
 
 label { font-size: 13px; font-weight: 500; color: #555; }
 
-textarea, select, input[type="file"] {
+textarea, select, input[type="text"], input[type="file"] {
   width: 100%;
   padding: 8px 10px;
   border: 1px solid #ddd;
   border-radius: 8px;
   font-size: 14px;
+  font-family: inherit;
   outline: none;
   transition: border .15s;
 }
-textarea:focus, select:focus { border-color: #1a1a2e; }
+textarea:focus, select:focus, input[type="text"]:focus { border-color: #1a1a2e; }
 
 .row { display: flex; gap: 12px; }
 .field { flex: 1; display: flex; flex-direction: column; gap: 4px; }
@@ -121,30 +147,28 @@ textarea:focus, select:focus { border-color: #1a1a2e; }
   border-radius: 10px;
   font-size: 16px;
   font-weight: 600;
+  font-family: inherit;
   cursor: pointer;
   transition: .15s;
 }
 .btn-primary:hover { background: #2d2d54; }
 .btn-primary:disabled { background: #aaa; cursor: not-allowed; }
 
-.progress {
-  height: 6px;
-  background: #eee;
-  border-radius: 3px;
-  overflow: hidden;
-}
+.progress { height: 6px; background: #eee; border-radius: 3px; overflow: hidden; }
 .progress.hidden { display: none; }
+#progress-fill { height: 100%; width: 0; background: #1a1a2e; transition: width .3s; }
 
-#progress-fill {
-  height: 100%;
-  width: 0;
-  background: #1a1a2e;
-  transition: width .3s;
-}
+#message { font-size: 13px; color: #666; text-align: center; min-height: 18px; }
 
-#message {
-  font-size: 13px;
-  color: #666;
-  text-align: center;
-  min-height: 18px;
-}
+/* Clock tab */
+.clock-time-row { display: flex; align-items: center; gap: 12px; padding: 6px 0 2px; }
+.clock-live { font-size: 28px; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: 2px; }
+.clock-sync-status { font-size: 12px; color: #999; flex: 1; }
+.clock-sync-status.ok { color: #4caf50; }
+
+.clock-mode-row { padding: 4px 0; }
+.clock-toggle-label { display: flex; align-items: flex-start; gap: 8px; font-size: 13px; cursor: pointer; line-height: 1.4; }
+.clock-toggle-label input { margin-top: 2px; }
+
+body.clock-active #send-btn { display: none; }
+body:not(.clock-active) #clock-send-btn { display: none; }

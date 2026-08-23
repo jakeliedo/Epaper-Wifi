@@ -16,22 +16,41 @@
   <main>
     <!-- Preview -->
     <section class="preview-section">
-      <p class="label">Xem trước (122 × 250 px)</p>
-      <canvas id="preview" width="122" height="250"></canvas>
+      <p class="label" id="preview-label">Xem trước — Portrait 122 × 250 px</p>
+      <canvas id="preview" width="183" height="375"></canvas>
     </section>
 
-    <!-- Editor tabs -->
+    <!-- Editor -->
     <section class="editor-section">
+
+      <!-- ① Orientation — FIRST -->
+      <div>
+        <p class="label" style="text-align:left;margin-bottom:6px;">Hướng màn hình</p>
+        <div class="orient-row">
+          <button class="orient-btn active" data-orient="portrait">
+            <div class="portrait-icon"></div>
+            <span class="orient-label">Portrait</span>
+            <span class="orient-dim">122 × 250</span>
+          </button>
+          <button class="orient-btn" data-orient="landscape">
+            <div class="landscape-icon"></div>
+            <span class="orient-label">Landscape</span>
+            <span class="orient-dim">250 × 122</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- ② Content tabs -->
       <div class="tabs">
         <button class="tab active" data-tab="text">Văn bản</button>
         <button class="tab" data-tab="image">Ảnh</button>
+        <button class="tab" data-tab="clock">Đồng hồ</button>
       </div>
 
-      <!-- Text editor -->
+      <!-- Text -->
       <div id="tab-text" class="tab-content active">
         <label>Nội dung</label>
         <textarea id="text-input" rows="4" placeholder="Nhập nội dung...">Xin chào!</textarea>
-
         <div class="row">
           <div class="field">
             <label>Cỡ chữ</label>
@@ -51,7 +70,6 @@
             </select>
           </div>
         </div>
-
         <div class="row">
           <div class="field">
             <label>Màu chữ</label>
@@ -66,13 +84,13 @@
         </div>
       </div>
 
-      <!-- Image upload -->
+      <!-- Image -->
       <div id="tab-image" class="tab-content">
-        <label>Chọn ảnh (PNG/JPG, tự động resize)</label>
+        <label>Chọn ảnh (PNG/JPG — tự động resize)</label>
         <input type="file" id="image-input" accept="image/*">
         <div class="row">
           <div class="field checkbox-field">
-            <label><input type="checkbox" id="dither-check" checked> Dithering (ảnh xám)</label>
+            <label><input type="checkbox" id="dither-check" checked> Dithering</label>
           </div>
           <div class="field checkbox-field">
             <label><input type="checkbox" id="invert-check"> Đảo màu</label>
@@ -80,17 +98,56 @@
         </div>
       </div>
 
-      <button id="send-btn" class="btn-primary">Gửi lên màn hình</button>
-      <div id="progress-bar" class="progress hidden">
-        <div id="progress-fill"></div>
+      <!-- Clock -->
+      <div id="tab-clock" class="tab-content">
+        <div class="clock-time-row">
+          <span class="clock-live" id="clock-live">--:--:--</span>
+          <span class="clock-sync-status" id="clock-sync-status">Chưa đồng bộ</span>
+        </div>
+        <div class="field">
+          <label>Kiểu hiển thị</label>
+          <select id="clock-layout">
+            <option value="0">Classic — ngày + giờ + thông tin</option>
+            <option value="1">Minimal — chỉ giờ</option>
+            <option value="2">Banner / Info Rail — header đen + bảng thông tin</option>
+            <option value="3">Banded — header + giờ lớn + footer</option>
+            <option value="4">Oversized — số cực lớn + footer đen (landscape)</option>
+          </select>
+        </div>
+        <div id="clock-classic-opts">
+          <div class="row">
+            <div class="field checkbox-field">
+              <label><input type="checkbox" id="clock-show-date" checked> Hiển thị ngày</label>
+            </div>
+            <div class="field checkbox-field">
+              <label><input type="checkbox" id="clock-show-info"> Dòng thông tin</label>
+            </div>
+          </div>
+          <div class="field" id="clock-info-field" style="display:none">
+            <label>Dòng thông tin chính</label>
+            <input type="text" id="clock-info-text" maxlength="28" placeholder="Tối đa 28 ký tự">
+          </div>
+          <div class="field" id="clock-sub-field" style="display:none">
+            <label>Thông tin phụ (nhiệt độ, tiết khí...)</label>
+            <input type="text" id="clock-sub-text" maxlength="20" placeholder="VD: 27°C · Cuối Hè">
+          </div>
+        </div>
+        <div class="clock-mode-row">
+          <label class="clock-toggle-label">
+            <input type="checkbox" id="clock-mode-toggle">
+            Bật chế độ đồng hồ tự động (cập nhật mỗi phút)
+          </label>
+        </div>
+        <button id="clock-send-btn" class="btn-primary">Đồng bộ &amp; gửi ngay</button>
       </div>
+
+      <button id="send-btn" class="btn-primary">Gửi lên màn hình</button>
+      <div id="progress-bar" class="progress hidden"><div id="progress-fill"></div></div>
       <p id="message"></p>
     </section>
   </main>
 
-  <!-- Hidden canvas for rendering -->
   <canvas id="render-canvas" width="122" height="250" style="display:none"></canvas>
-
   <script src="/app.js"></script>
 </body>
 </html>
